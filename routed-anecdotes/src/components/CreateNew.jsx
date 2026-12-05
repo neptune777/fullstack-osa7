@@ -18,6 +18,9 @@ const CreateNew = ({ addAnecdote }) => {
     authorHook.reset()
     infoHook.reset()
   }
+  const modifyHookInstanceForInput = (hook) => {
+    return { ...hook, reset: undefined }
+  }
 
   return (
     <div>
@@ -26,19 +29,19 @@ const CreateNew = ({ addAnecdote }) => {
         <div>
           content
           <input
-            {...contentHook}
+            {...modifyHookInstanceForInput(contentHook)}
           />
         </div>
         <div>
           author
           <input
-            {...authorHook}
+            {...modifyHookInstanceForInput(authorHook)}
           />
         </div>
         <div>
           url for more info
           <input
-            {...infoHook}
+            {...modifyHookInstanceForInput(infoHook)}
           />
         </div>
         <button>create</button>
