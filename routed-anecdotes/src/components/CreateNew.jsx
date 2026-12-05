@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router"
 import { useField } from '../hooks/index'
 
-const CreateNew = ({ addAnecdote }) => {  
-  const contentHook = useField('text')  
-  const authorHook = useField('text')  
+const CreateNew = ({ addAnecdote }) => {
+  const contentHook = useField('text')
+  const authorHook = useField('text')
   const infoHook = useField('text')
   const navigate = useNavigate()
 
@@ -11,6 +11,12 @@ const CreateNew = ({ addAnecdote }) => {
     e.preventDefault()
     addAnecdote({ content: contentHook.value, author: authorHook.value, info: infoHook.value, votes: 0 })
     navigate("/")
+  }
+
+  const reset = () => {
+    contentHook.reset()
+    authorHook.reset()
+    infoHook.reset()
   }
 
   return (
@@ -36,6 +42,7 @@ const CreateNew = ({ addAnecdote }) => {
           />
         </div>
         <button>create</button>
+        <button type='button' onClick={reset}>reset</button>
       </form>
     </div>
   )
