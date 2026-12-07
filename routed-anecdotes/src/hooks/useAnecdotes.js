@@ -9,5 +9,11 @@ export const useAnecdotes = () => {
             setAnecdotes(response)
         })
     }, [])
-    return { anecdotes }
+    const addAnecdote = (anecdoteObject) => {
+        anecdoteService.createNew(anecdoteObject).then(response => {
+            // By using a functional callback overlapping requests can not overwrite each other's additions
+            setAnecdotes(current => [...current, response])
+        })
+    }
+    return { anecdotes, addAnecdote }
 }
