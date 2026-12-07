@@ -5,15 +5,19 @@ export const useAnecdotes = () => {
     const [anecdotes, setAnecdotes] = useState([])
     useEffect(() => {
         anecdoteService.getAll().then(response => {
-            console.log('response:', response)
             setAnecdotes(response)
         })
     }, [])
-    const addAnecdote = (anecdoteObject) => {
-        anecdoteService.createNew(anecdoteObject).then(response => {
+    const addAnecdote = async (anecdoteObject) => {
+        await anecdoteService.createNew(anecdoteObject).then(response => {
             // By using a functional callback overlapping requests can not overwrite each other's additions
             setAnecdotes(current => [...current, response])
         })
     }
-    return { anecdotes, addAnecdote }
+    const deleteAnecdote = async (deletableAnecdote) => {
+        await anecdoteService.removeAnecdote(deletableAnecdote).then(response => {
+            setAnecdotes(current => current.filter(anecdote => anecdote.id !== response.id))
+        })
+    }
+    return { anecdotes, addAnecdote, deleteAnecdote }
 }

@@ -16,12 +16,28 @@ const createNew = async (object) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(object),
   })
-  
+
   if (!response.ok) {
     throw new Error('Failed to create anecdote')
   }
-  
+
   return await response.json()
 }
 
-export default { getAll, createNew }
+const removeAnecdote = async (object) => {
+  const id = object.id
+  if (!id) {
+    throw new Error('No id of deletable object available')
+  }
+  const response = await fetch(`${baseUrl}/${id}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(object)
+  })
+  if (!response.ok) {
+    throw new Error('Failed to delete object from server')
+  }
+  return await response.json()
+}
+
+export default { getAll, createNew, removeAnecdote }

@@ -3,7 +3,6 @@ export const useField = (type) => {
     const [value, setValue] = useState('')
 
     const onChange = (event) => {
-        console.log('event', event.target.value)
         setValue(event.target.value)
     }
     const reset = () => {
